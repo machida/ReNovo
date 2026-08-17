@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
@@ -61,11 +63,14 @@ group :development, :test do
   gem "rspec-rails"
   gem "factory_bot_rails"
   gem "htmlbeautifier"
+
+  gem "erb_lint", require: false
 end
 
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "rubocop-rails_config"
 end
 
 group :test do

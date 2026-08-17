@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "セッション管理", type: :request do
@@ -24,7 +26,7 @@ RSpec.describe "セッション管理", type: :request do
         expect(session[:user_id]).to be_present
 
         expect(response).to redirect_to new_situation_path
-        expect(flash[:notice]).to eq('ログインしました。')
+        expect(flash[:notice]).to eq("ログインしました。")
       end
     end
 
@@ -59,7 +61,7 @@ RSpec.describe "セッション管理", type: :request do
         expect(flash[:notice]).to eq("ログアウトしました。")
       end
 
-      it "ログアウトするとふりかえり画面には入れない" do
+      it "ログアウトすると状況整理画面には入れない" do
         delete logout_path
         get new_situation_path
         expect(response).to redirect_to(root_path)

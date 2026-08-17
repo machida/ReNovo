@@ -1,4 +1,6 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe "タスク生成状態の再確認", type: :system do
   let(:user) { FactoryBot.create(:user) }
@@ -13,11 +15,11 @@ RSpec.describe "タスク生成状態の再確認", type: :system do
     it "完了配信を受信できなくてもタスク一覧に切り替わる" do
       visit situation_tasks_path(situation)
 
-      expect(page).to have_content("Loading")
+      expect(page).to have_content("タスクを作成しています")
 
       5.times do |index|
         situation.tasks.create!(
-          content: "タスク#{index+1}",
+          content: "タスク#{index + 1}",
           position: index + 1
         )
       end
@@ -31,19 +33,18 @@ RSpec.describe "タスク生成状態の再確認", type: :system do
 
   context "Situationがfailedの場合" do
     let(:situation) { FactoryBot.create(:situation, user: user, status: :failed) }
-    it "再生成ボタンを押すと生成中画面に切り替わり、完了後にタスク一覧を表示す
-  る" do
+    it "再生成ボタンを押すと生成中画面に切り替わり、完了後にタスク一覧を表示する" do
       visit situation_tasks_path(situation)
       expect(page).to have_content("タスクの作成に失敗しました。")
 
       click_button "もう一度タスクを生成する"
 
-      expect(page).to have_content("Loading")
+      expect(page).to have_content("タスクを作成しています")
       expect(situation.reload).to be_generating
 
       5.times do |index|
         situation.tasks.create!(
-          content: "タスク#{index+1}",
+          content: "タスク#{index + 1}",
           position: index + 1
         )
       end

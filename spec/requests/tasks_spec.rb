@@ -1,4 +1,6 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe "Tasks", type: :request do
   context "ログイン済みの場合" do
@@ -37,7 +39,7 @@ RSpec.describe "Tasks", type: :request do
           expect(task.content).to eq "追加したタスク"
           expect(task.situation).to eq situation
           expect(task.position).to eq(6)
-          expect(flash[:notice]).to eq('タスクを追加しました。')
+          expect(flash[:notice]).to eq("タスクを追加しました。")
         end
       end
 
@@ -48,7 +50,7 @@ RSpec.describe "Tasks", type: :request do
               task: { content: "" }
             }
           end.not_to change(Task, :count)
-          expect(flash[:alert]).to eq('タスクの追加に失敗しました。')
+          expect(flash[:alert]).to eq("タスクの追加に失敗しました。")
         end
       end
     end
@@ -62,6 +64,29 @@ RSpec.describe "Tasks", type: :request do
         expect(task.reload.content).to eq "更新後のタスク"
         expect(task.reload.content).not_to eq "古いタスク"
         expect(response).to redirect_to situation_tasks_path(situation)
+      end
+
+      it "タスクの完了状態を更新する" do
+        task = create(:task, situation: situation)
+
+        patch situation_task_path(situation, task), params: {
+          task: { completed: true }
+        }
+
+        expect(task.reload).to be_completed
+        expect(response).to redirect_to situation_tasks_path(situation)
+      end
+
+      it "詳細画面から完了状態を更新した場合は詳細画面に戻る" do
+        task = create(:task, situation: situation)
+
+        patch situation_task_path(situation, task), params: {
+          task: { completed: true },
+          return_to: "situation"
+        }
+
+        expect(task.reload).to be_completed
+        expect(response).to redirect_to situation_path(situation)
       end
     end
 
@@ -102,7 +127,47 @@ RSpec.describe "Tasks", type: :request do
           end.not_to change(Task, :count)
 
           expect(situation.reload).to be_failed
-          expect(flash[:alert]).to eq('タスクの追加に失敗しました。')
+          expect(flash[:alert]).to eq("タスクの追加に失敗しました。")
+        end
+      end
+    end
+    describe "GET /situations/:situation_id/tasks" do
+      context "Situationがタイムアウトしている場合" do
+        it "failedに変更する" do
+          situation = create(
+            :situation,
+            user: user,
+            status: :pending,
+            created_at: 6.minutes.ago
+          )
+          get situation_tasks_path(situation)
+          expect(situation.reload).to be_failed
+        end
+      end
+
+      context "Situationがタイムアウトしてない場合" do
+        it "pendingのままにする" do
+          situation = create(
+            :situation,
+            user: user,
+            status: :pending,
+            created_at: 4.minutes.ago
+          )
+          get situation_tasks_path(situation)
+          expect(situation.reload).to be_pending
+        end
+      end
+
+      context "Situationがcompledtedの場合" do
+        it "completedのままにする" do
+          situation = create(
+            :situation,
+            user: user,
+            status: :completed,
+            created_at: 6.minutes.ago
+          )
+          get situation_tasks_path(situation)
+          expect(situation.reload).to be_completed
         end
       end
     end

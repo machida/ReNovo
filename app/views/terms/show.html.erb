@@ -1,16 +1,25 @@
 <% content_for :title, "利用規約 | ReNovo" %>
 <% content_for :description, "ReNovoをご利用いただく際の条件を定めた利用規約です。" %>
 
-<section class="mx-auto max-w-4xl px-4 pb-10">
-  <h1 class="text-center text-3xl font-bold text-dark-blue">
-    利用規約
-  </h1>
+<% content_for :public_page_navigation do %>
+  <nav class="legal-document__back-navigation mb-5" aria-label="トップページへの移動">
+    <%= link_to root_path, class: "legal-document__back-link inline-flex items-center gap-2 font-bold text-calm-blue hover:opacity-70" do %>
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      トップページへ戻る
+    <% end %>
+  </nav>
+<% end %>
+<article class="legal-document legal-document--terms w-full pb-6">
+  <header class="legal-document__header page-header">
+    <h1 class="legal-document__heading text-center text-3xl font-bold text-dark-blue">
+      利用規約
+    </h1>
+    <p class="legal-document__introduction mt-10 text-lg leading-relaxed text-calm-blue">
+      この利用規約（以下、「本規約」といいます。）は、ReNovo（以下、「管理者」といいます。）がこのウェブサイト上で提供するサービス（以下、「本サービス」といいます。）の利用条件を定めるものです。登録ユーザーの皆さま（以下、「ユーザー」といいます。）には、本規約に従って、本サービスをご利用いただきます。
+    </p>
+  </header>
 
-  <p class="mt-10 text-lg leading-relaxed text-calm-blue">
-    この利用規約（以下、「本規約」といいます。）は、ReNovo（以下、「管理者」といいます。）がこのウェブサイト上で提供するサービス（以下、「本サービス」といいます。）の利用条件を定めるものです。登録ユーザーの皆さま（以下、「ユーザー」といいます。）には、本規約に従って、本サービスをご利用いただきます。
-  </p>
-
-    <div class="text-lg text-gray-700 leading-relaxed [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-dark-blue [&_p]:mb-3 [&_ol]:ml-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+  <section class="legal-document__body page-content text-lg text-gray-700 leading-relaxed [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-dark-blue [&_p]:mb-3 [&_ol]:ml-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5" aria-label="利用規約の本文">
     <h2>第1条（適用）</h2>
     <ol>
       <li>本規約は、ユーザーと管理者との間の本サービスの利用に関わる一切の関係に適用されるものとします。</li>
@@ -21,7 +30,7 @@
         本規約の規定が前条の個別規定の規定と矛盾する場合には、個別規定において特段の定めなき限り、個別規定の規定が優先されるものとします。
       </li>
     </ol>
-    
+
     <h2>第2条（利用登録）</h2>
     <ol>
       <li>
@@ -36,7 +45,7 @@
         </ul>
       </li>
     </ol>
-    
+
     <h2>第3条（ユーザーIDおよびパスワードの管理）</h2>
     <p>
       本サービスは、Googleアカウントおよびパスワードの取り扱いに関して、Google社の利用規約に準ずるものとします。
@@ -89,10 +98,10 @@
       <li>その他、管理者が本サービスの利用を適当でないと判断した場合</li>
     </ul>
     <p class="mt-3">管理者は、本条に基づき管理者が行った行為によりユーザーに生じた損害について、一切の責任を負いません。</p>
-    
+
     <h2>第7条（退会）</h2>
     <p>ユーザーは、管理者の定める退会手続により、本サービスから退会できるものとします。</p>
-    
+
     <h2>第8条（保証の否認および免責事項）</h2>
     <ul>
       <li>管理者は、本サービスに事実上または法律上の瑕疵（安全性、信頼性、正確性、完全性、有効性、特定の目的への適合性、セキュリティなどに関する欠陥、エラーやバグ、権利侵害などを含みます。）がないことを明示的にも黙示的にも保証しておりません。</li>
@@ -106,7 +115,7 @@
         本サービスが生成するタスクは、医師その他の医療専門職による判断に代わるものではありません。心身の不調がある場合または医療上の判断が必要な場合は、本サービスの出力だけに依拠せず、医師その他の適切な医療専門職に相談してください。
       </li>
     </ul>
-    
+
     <h2>第9条（サービス内容の変更等）</h2>
     <p>管理者は、ユーザーへの通知をすることなく、本サービスの内容を変更、追加または廃止することがあり、ユーザーはこれを承諾するものとします。</p>
 
@@ -117,15 +126,13 @@
       <li>本規約の変更が本サービス利用契約の目的に反せず、かつ、変更の必要性、変更後の内容の相当性その他の変更に係る事情に照らして合理的なものであるとき。</li>
       <li>管理者はユーザーに対し、前項による本規約の変更にあたり、事前に、本規約を変更する旨及び変更後の本規約の内容並びにその効力発生時期を通知します。</li>
     </ul>
-    
+
     <h2>第11条（個人情報の取扱い）</h2>
     <p>管理者は、本サービスの利用によって取得する個人情報については、管理者の「プライバシーポリシー」に従い適切に取り扱うものとします。</p>
 
-    
     <h2>第12条（通知または連絡）</h2>
     <p>ユーザーと管理者との間の通知または連絡は、管理者の定める方法によって行うものとします。管理者は、ユーザーから、管理者が別途定める方式に従った変更届け出がない限り、現在登録されている連絡先が有効なものとみなして当該連絡先へ通知または連絡を行い、これらは、発信時にユーザーへ到達したものとみなします。</p>
 
-    
     <h2>第13条（権利義務の譲渡の禁止）</h2>
     <p>ユーザーは、管理者の書面による事前の承諾なく、利用契約上の地位または本規約に基づく権利もしくは義務を第三者に譲渡し、または担保に供することはできません。</p>
 
@@ -134,10 +141,10 @@
       <li>本規約の解釈にあたっては、日本法を準拠法とします。</li>
       <li>本サービスに関して紛争が生じた場合には、管理者の本店所在地を管轄する裁判所を専属的合意管轄とします。</li>
     </ul>
-    
+
     <h2>第15条（お問い合わせ窓口）</h2>
     <p>お問い合わせは <%= link_to "こちら", "https://forms.gle/EiqNdo63jMkgaWJeA", target: "_blank", rel: "noopener noreferrer", class: "text-calm-blue underline hover:opacity-60" %> の窓口までお願いいたします。</p>
 
     <p class="mt-8 text-right font-bold text-dark-blue">以上</p>
-  </div>
-</section>
+  </section>
+</article>
